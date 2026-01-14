@@ -189,12 +189,12 @@ function getTextWidth(text: string, fontSize: number): number {
 }
 
 function escapeSvg(text: string): string {
+  // Note: Apostrophes and quotes don't need escaping in SVG text content,
+  // only in attribute values. We only escape &, <, > for safety.
   return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+    .replace(/>/g, '&gt;');
 }
 
 /**
