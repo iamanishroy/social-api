@@ -352,7 +352,7 @@ function generateTweetHTML(tweet: TweetData, options: TweetOptions = {}): string
           <path fill="currentColor" d="m236 0h46l-101 115 118 156h-92.6l-72.5-94.8-83 94.8h-46l107-123-113-148h94.9l65.5 86.6zm-16.1 244h25.5l-165-218h-27.4z"/>
         </svg>
       </div>
-      
+
       <div class="tweet-body">
         <div class="tweet-text">${processTweetText(tweet.text)}</div>
         ${mediaHTML ? `<div class="tweet-media-container">${mediaHTML}</div>` : ''}
@@ -385,14 +385,14 @@ function generateTweetHTML(tweet: TweetData, options: TweetOptions = {}): string
 }
 
 function escapeHtml(text: string): string {
+  // Note: Apostrophes and quotes don't need escaping in HTML text content,
+  // only in attribute values. We only escape &, <, > for XSS prevention.
   const map: Record<string, string> = {
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;',
   };
-  return text.replace(/[&<>"']/g, (m) => map[m] || m);
+  return text.replace(/[&<>]/g, (m) => map[m] || m);
 }
 
 /**
@@ -400,6 +400,7 @@ function escapeHtml(text: string): string {
  */
 function processTweetText(text: string): string {
   if (!text) return '';
+  // Escape for HTML display
   let escaped = escapeHtml(text);
   escaped = escaped.replace(/\n{3,}/g, '\n\n');
 
